@@ -2,3 +2,4 @@ pandas
 numpy
 haversine
 duckdb
+pytest
