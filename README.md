@@ -18,3 +18,5 @@ pip install -r requirements.txt
 # open explore_data.ipynb -> Run All
 pytest
 ```
+
+Thank you for taking the time to review my work.
