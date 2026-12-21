@@ -57,3 +57,15 @@ def make_df(rows):
 ])
 def test_shared_device(rows, expected):
     assert flag_shared_device(make_df(rows)).tolist() == expected
+
+
+@pytest.mark.parametrize("rows, expected", [
+    # real time: the first use cannot know about the later one
+    ([("Lan", "X", "L1", "2020-09-19 20:30"), ("Thao", "X", "T1", "2020-09-19 20:40")], [False, True]),
+    # Lan, Thao, Lan: Thao and Lan's second use are flagged
+    ([("Lan", "X", "L1", "2020-09-19 20:31"), ("Thao", "X", "T1", "2020-09-19 20:42"), ("Lan", "X", "L1", "2020-09-19 20:50")], [False, True, True]),
+    # earlier use more than 1 hour before: not flagged
+    ([("Lan", "X", "L1", "2020-09-19 18:00"), ("Thao", "X", "T1", "2020-09-19 20:00")], [False, False]),
+])
+def test_shared_device_realtime(rows, expected):
+    assert flag_shared_device(make_df(rows), realtime=True).tolist() == expected
